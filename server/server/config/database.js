@@ -14,3 +14,4 @@ const connectDB = async () => {
 };
 
 export default connectDB;
+// Note: Make sure to add MONGODB_URI in your .env file for production or use the default local URI for development.
