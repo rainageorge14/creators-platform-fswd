@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom';
+import ConnectionTest from '../components/common/ConnectionTest';
 
 const Home = () => {
   return (
     <div style={containerStyle}>
       <div style={heroStyle}>
+        <div style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem' }}>
+        <ConnectionTest />
+      </div>
+
         <h1 style={titleStyle}>{/* Platform Name/Tagline */}</h1>
         <p style={subtitleStyle}>
           {/* Brief description of what your platform does */}
