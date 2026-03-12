@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { toast } from 'react-toastify';
+import { toast } from 'react-hot-toast';
 import PostList from '../components/posts/PostList';
 import { useAuth } from '../hooks/useAuth';
 import api from '../services/api';
@@ -16,6 +16,9 @@ const Dashboard = () => {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    // Ensure latest token is used for auth handshake
+    socket.auth = { token: localStorage.getItem('token') };
+
     // Connect when component mounts (user is logged in)
     socket.connect();
 
@@ -34,11 +37,18 @@ const Dashboard = () => {
       console.error('Socket connection error:', error.message);
     });
 
+    // Listen for new post notifications
+    socket.on('newPost', (data) => {
+      console.log('📣 newPost received:', data);
+      toast.success(data?.message || 'A new post was created');
+    });
+
     // Cleanup when component unmounts
     return () => {
       socket.off('connect');
       socket.off('disconnect');
       socket.off('connect_error');
+      socket.off('newPost');
       socket.disconnect();
     };
   }, []);
