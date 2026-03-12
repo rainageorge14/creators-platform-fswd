@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { Toaster } from 'react-hot-toast';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
@@ -80,7 +79,7 @@ function App() {
 
           {/* Footer appears on all pages */}
           <Footer />
-          <ToastContainer position="top-right" autoClose={3000} />
+          <Toaster position="top-right" />
         </div>
       </AuthProvider>
     </BrowserRouter>
